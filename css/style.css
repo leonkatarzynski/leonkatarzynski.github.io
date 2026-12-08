@@ -16,7 +16,7 @@ main img, main video { max-width: 100%; height: auto; }   /* future figures neve
   display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap;
 }
 .site-name { display: inline-block; line-height: 0; text-decoration: none; }
-.site-name img { display: block; width: 300px; height: auto; margin: -4px 0 -8px -9px; }   /* Leon's handwriting traced as centre lines (tools/trace_centerline.py, ~2 px strokes like the menu); margins offset the trace padding */
+.site-name img { display: block; width: 300px; height: auto; margin: 0 0 0 -3px; }   /* Leon's handwriting, traced like the menu words (tools/trace_handwriting.py); the margin offsets the trace padding */
 .site-role { margin: 6px 0 0; font-size: 15px; }
 .site-nav { display: flex; gap: 22px; align-items: flex-end; flex-wrap: wrap; padding-top: 6px; }
 .site-nav a { display: block; padding-bottom: 4px; border-bottom: 2px solid transparent; line-height: 0; }
