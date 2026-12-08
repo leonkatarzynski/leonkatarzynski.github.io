@@ -100,5 +100,5 @@ details p { font-size: 16px; }
 .agu-contact input:focus, .agu-contact textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
 .agu-contact button { display: block; width: 100%; font: inherit; font-size: 16px; font-weight: 600; color: var(--paper); background: var(--ink);
   border: 0; border-radius: 6px; padding: 10px 0; cursor: pointer; }
-.agu-honey { position: absolute; left: -9999px; width: 1px; height: 1px; }
-.agu-status { margin: 10px 0 0; font-size: 15px; min-height: 1em; }
+.agu-status { margin: 10px 0 0; font-size: 15px; line-height: 1.4; min-height: 1em; }
+.agu-status a { color: var(--ink); }
