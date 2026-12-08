@@ -83,11 +83,11 @@ import re
 K = 1.2                                                    # scale of the traced handwriting on the board
 xl = cx - B / 2 + 20
 for i, (name, label, href) in enumerate([("research", "Research", "research.html"), ("cv", "CV", "cv.html"),
-                                          ("about", "About Me", "about.html"), ("contact", "Contact", "contact.html")]):
+                                          ("contact", "Contact", "contact.html")]):
     t = (ROOT / "img" / "hand" / f"{name}.svg").read_text()
     w, h = map(float, re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', t).groups())
     d = re.search(r' d="([^"]+)"', t).group(1)
-    base = fy(bt - 52 - i * 44)                            # baseline of this line (SVG y)
+    base = fy(bt - 62 - i * 56)                            # baseline of this line (SVG y): three words spread evenly over the board
     tx, ty = xl - 3 * K, base - (h - 3) * K                # the trace has 3 px padding round the ink
     svg.append(f'<a href="{href}" aria-label="{label}"><rect class="hit" x="{xl - 4:.1f}" y="{base - (h - 2) * K:.1f}" width="{w * K:.1f}" height="{h * K:.1f}"/>'
                f'<path class="hand" transform="translate({tx:.2f},{ty:.2f}) scale({K})" d="{d}"/></a>')

@@ -1,11 +1,12 @@
 # Leon S. Katarzynski - personal website
 
 Plain static site (HTML + one CSS file), black on white, built to be hosted on GitHub Pages.
-Structure follows sarahcsteele.com: Home, Research, CV, About Me, Contact.
+Structure follows sarahcsteele.com: Home, Research, CV, Contact (About Me removed 2026-12-07; its handwriting stays in `img/hand/about.svg`).
 
 ## Files
 - `index.html` - home: the stick figure; the board is the menu (figure drawn by `tools/make_figure.py`, between the FIGURE markers).
-- `research.html`, `cv.html`, `about.html`, `contact.html` - pages with placeholders in [square brackets].
+- `research.html` (AGU26 poster, abstract), `cv.html` (embedded CV), `contact.html` - the pages.
+- `files/` - the PDFs (poster, CV); `img/agu26_poster.jpg` - poster preview (sips render of the PDF, 1600 px).
 - `css/style.css` - all styling.
 - `img/hand/*.svg` - Leon's handwriting (menu words), traced from his drawing with `tools/trace_handwriting.py`.
 - `fonts/hand.ttf` - handwriting font for the name and section headings. PLACEHOLDER: Reenie Beanie (SIL Open Font License,
@@ -13,7 +14,7 @@ Structure follows sarahcsteele.com: Home, Research, CV, About Me, Contact.
 
 ## Editing
 - Replace the [placeholders] directly in the HTML files.
-- CV: save the PDF as `cv.pdf` next to `cv.html` and follow the note in the placeholder box.
+- New CV: replace `files/Katarzynski_CV.pdf` and update the "Current as of" line in `cv.html`.
 - Redraw the homepage figure after changing it: `python3 tools/make_figure.py`.
 - Re-trace handwriting: `python3 tools/trace_handwriting.py <image> <x0> <y0> <x1> <y1> <name1> <name2> ...`
 
