@@ -47,9 +47,11 @@
 <!-- FIGURE END -->
 <!-- AGU CONTACT START (temporary, AGU26) -->
 <form class="agu-contact" action="https://formsubmit.co/leonkatarzynski@college.harvard.edu" method="POST">
-  <p>We met at AGU? Leave me your contact:</p>
-  <input type="email" name="email" placeholder="your email" required autocomplete="email" aria-label="Your email">
-  <label class="agu-line">We talked about <input type="text" name="We talked about" maxlength="300" aria-label="We talked about"></label>
+  <p class="agu-title">We met at AGU? Leave me your contact:</p>
+  <label class="agu-label" for="agu-email">Your email</label>
+  <input id="agu-email" type="email" name="email" placeholder="name@institution.edu" required autocomplete="email">
+  <label class="agu-label" for="agu-topic">We talked about</label>
+  <textarea id="agu-topic" name="We talked about" rows="2" maxlength="300" placeholder="e.g. shock remanence"></textarea>
   <input type="hidden" name="_subject" value="AGU26: someone left their contact on your website">
   <input type="hidden" name="_template" value="table">
   <input type="hidden" name="_captcha" value="false">
@@ -59,21 +61,18 @@
 </form>
 <script>
 (function () {
-  var f = document.querySelector('.agu-contact'); if (!f || !window.fetch) return;
+  var f = document.querySelector('.agu-contact'); if (!f || !window.fetch || !window.URLSearchParams) return;
   f.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (f.elements['_honey'].value) return;
-    var s = f.querySelector('.agu-status'), b = f.querySelector('button');
-    b.disabled = true; s.textContent = 'Sending\u2026';
-    fetch(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ email: f.elements['email'].value, 'We talked about': f.elements['We talked about'].value,
-                             _subject: f.elements['_subject'].value, _template: 'table', _captcha: 'false' })
-    }).then(function (r) { return r.json(); }).then(function (d) {
-      if (String(d.success) === 'true') { f.reset(); s.textContent = 'Thanks! I\u2019ll be in touch.'; }
-      else { s.textContent = d.message || 'That didn\u2019t go through. Please use the Contact page.'; }
-      b.disabled = false;
-    }).catch(function () { s.textContent = 'That didn\u2019t go through. Please use the Contact page.'; b.disabled = false; });
+    var s = f.querySelector('.agu-status');
+    if (f.elements['_honey'].value) { s.textContent = 'Thanks! I\u2019ll be in touch.'; return; }
+    // form-encoded body + Accept header only = a "simple" request: no CORS preflight; keepalive finishes it even if the page is closed
+    var body = new URLSearchParams(new FormData(f));
+    fetch(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { 'Accept': 'application/json' }, body: body, keepalive: true })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (String(d.success) !== 'true') s.textContent = d.message || 'That didn\u2019t go through. Please use the Contact page.'; })
+      .catch(function () { s.textContent = 'That didn\u2019t go through. Please use the Contact page.'; });
+    f.reset(); s.textContent = 'Thanks! I\u2019ll be in touch.';
   });
 })();
 </script>

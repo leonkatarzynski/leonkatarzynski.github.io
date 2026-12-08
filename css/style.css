@@ -88,16 +88,17 @@ details p { font-size: 16px; }
   }
 }
 
-/* AGU contact form under the homepage figure (temporary, AGU26). 16 px inputs so iPhones don't zoom in on focus. */
-.agu-contact { width: min(340px, 86vw); margin: 22px auto 48px; font-size: 16px; }
-.agu-contact p { margin: 0 0 8px; }
-.agu-contact input[type=email], .agu-contact input[type=text] { font: inherit; font-size: 16px; color: var(--ink); background: transparent;
-  border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; padding: 4px 2px; outline-offset: 3px; }
-.agu-contact input[type=email] { display: block; width: 100%; box-sizing: border-box; margin-bottom: 12px; }
-.agu-line { display: flex; align-items: baseline; gap: 6px; margin-bottom: 14px; white-space: nowrap; }
-.agu-line input { flex: 1; min-width: 0; }
-.agu-contact button { font: inherit; font-size: 16px; color: var(--paper); background: var(--ink); border: 0; border-radius: 4px; padding: 7px 20px; cursor: pointer; }
-.agu-contact button:disabled { opacity: .5; }
+/* AGU contact form under the homepage figure (temporary, AGU26). Stacked labels; 16 px fields so iPhones don't zoom in on focus. */
+.agu-contact { width: min(340px, 86vw); margin: 26px auto 56px; font-size: 16px; }
+.agu-title { margin: 0 0 14px; font-weight: 600; }
+.agu-label { display: block; margin: 0 0 5px; font-size: 14px; }
+.agu-contact input[type=email], .agu-contact textarea { display: block; width: 100%; box-sizing: border-box; margin: 0 0 14px;
+  font: inherit; font-size: 16px; color: var(--ink); background: var(--paper);
+  border: 1px solid rgba(36, 33, 33, .35); border-radius: 6px; padding: 9px 11px; }
+.agu-contact textarea { resize: vertical; min-height: 64px; line-height: 1.35; }
+.agu-contact input::placeholder, .agu-contact textarea::placeholder { color: rgba(36, 33, 33, .45); }
+.agu-contact input:focus, .agu-contact textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.agu-contact button { display: block; width: 100%; font: inherit; font-size: 16px; font-weight: 600; color: var(--paper); background: var(--ink);
+  border: 0; border-radius: 6px; padding: 10px 0; cursor: pointer; }
 .agu-honey { position: absolute; left: -9999px; width: 1px; height: 1px; }
-.agu-status { margin-top: 10px; font-size: 15px; min-height: 1em; }
-
+.agu-status { margin: 10px 0 0; font-size: 15px; min-height: 1em; }
