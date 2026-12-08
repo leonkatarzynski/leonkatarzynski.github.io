@@ -1,4 +1,4 @@
-/* Leon S. Katarzynski - personal site. Black on white, no colours; handwriting for the name, menu and headings. */
+/* Leon S. Katarzynski - personal site. Black on white, no colours; handwriting for the name and menu. */
 @font-face {                       /* placeholder handwriting (Reenie Beanie, OFL) until Leon's own font replaces fonts/hand.ttf */
   font-family: "Leon Hand";
   src: url("../fonts/hand.ttf") format("truetype");
@@ -34,7 +34,7 @@ main img, main video { max-width: 100%; height: auto; }   /* future figures neve
 main { max-width: 760px; margin: 0 auto; padding: 8px 24px 64px; }
 .page-title { margin: 18px 0 18px; line-height: 0; }
 .page-title img { height: auto; max-width: 100%; }
-h2 { font-family: "Leon Hand", cursive; font-weight: normal; font-size: 38px; line-height: 1.1; margin: 34px 0 6px; }
+h2 { font-weight: 600; font-size: 26px; line-height: 1.25; margin: 34px 0 6px; }   /* project titles in the normal text font */
 .placeholder {
   border: 1.5px dashed var(--ink); color: #6d6868; text-align: center; padding: 48px 16px; margin: 16px 0;
   font-size: 15px;
@@ -80,7 +80,7 @@ details p { font-size: 16px; }
   .site-nav img { width: 100%; }               /* the five words shrink together until they fit */
   main { padding: 0 18px 48px; }
   .page-title { margin: 14px 0 10px; }
-  h2 { font-size: 34px; margin-top: 28px; }
+  h2 { font-size: 22px; margin-top: 28px; }
   .placeholder.tall { padding: 110px 16px; }
   .placeholder.photo { padding: 100px 16px; }
   .pdf { display: none; }                      /* phones get the PDF link instead of an embedded viewer */
