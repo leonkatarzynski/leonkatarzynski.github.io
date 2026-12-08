@@ -15,6 +15,7 @@ from scipy import ndimage
 ROOT = Path(__file__).resolve().parents[1]
 INK = "#242121"
 UP = 8
+LEVEL = float(__import__("os").environ.get("TRACE_LEVEL", 0.45))   # ink threshold of the outline; higher = thinner strokes
 
 
 def rdp(P, eps):
@@ -35,7 +36,7 @@ def trace(gray, name, out_dir):
     v = np.pad(v, 3)
     z = ndimage.zoom(v, UP, order=3)
     fig, ax = plt.subplots()
-    cs = ax.contourf(z, levels=[0.45, 10])
+    cs = ax.contourf(z, levels=[LEVEL, 10])
     paths = cs.get_paths(); plt.close(fig)
     d = []
     for p in paths:

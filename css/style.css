@@ -1,9 +1,4 @@
 /* Leon S. Katarzynski - personal site. Black on white, no colours; handwriting for the name and menu. */
-@font-face {                       /* placeholder handwriting (Reenie Beanie, OFL) until Leon's own font replaces fonts/hand.ttf */
-  font-family: "Leon Hand";
-  src: url("../fonts/hand.ttf") format("truetype");
-  font-display: swap;
-}
 :root { --ink: #242121; --paper: #ffffff; --line: #d9d6d6; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -20,7 +15,8 @@ main img, main video { max-width: 100%; height: auto; }   /* future figures neve
   max-width: 1000px; margin: 0 auto; padding: 28px 24px 18px;
   display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap;
 }
-.site-name { font-family: "Leon Hand", cursive; font-size: 46px; line-height: 1; text-decoration: none; }
+.site-name { display: inline-block; line-height: 0; text-decoration: none; }
+.site-name img { display: block; width: 300px; height: auto; margin: -4px 0 -8px -9px; }   /* traced from Leon's handwriting (trace level 0.52); margins offset the trace padding */
 .site-role { margin: 6px 0 0; font-size: 15px; }
 .site-nav { display: flex; gap: 22px; align-items: flex-end; flex-wrap: wrap; padding-top: 6px; }
 .site-nav a { display: block; padding-bottom: 4px; border-bottom: 2px solid transparent; line-height: 0; }
@@ -73,7 +69,7 @@ details p { font-size: 16px; }
 @media (max-width: 640px) {
   .site-header { padding: 18px 18px 4px; gap: 16px; }
   .site-id { width: 100%; }
-  .site-name { font-size: clamp(30px, 10.6vw, 46px); }
+  .site-name img { width: min(300px, 78vw); }
   .site-role { font-size: 14px; }
   .site-nav { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 10px; padding-top: 0; }
   .site-nav a { flex: 0 1 auto; min-width: 0; }
