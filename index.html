@@ -52,21 +52,46 @@
   <input id="agu-email" type="email" name="email" placeholder="name@institution.edu" required autocomplete="email">
   <label class="agu-label" for="agu-topic">We talked about</label>
   <textarea id="agu-topic" name="We talked about" rows="2" maxlength="300" placeholder="e.g. shock remanence"></textarea>
-  <button type="submit">Send</button>
+  <p class="agu-label">Send with</p>
+  <div class="agu-send">
+    <button type="submit" data-app="mail">Mail app</button>
+    <button type="submit" data-app="gmail">Gmail</button>
+    <button type="submit" data-app="outlook">Outlook</button>
+  </div>
   <p class="agu-status" role="status" aria-live="polite"></p>
 </form>
 <script>
 (function () {
-  // Send opens the visitor's own mail app with a ready-written email to Leon (no form service involved)
+  // Each button opens a ready-written email to Leon in the chosen mail app (no form service involved).
+  // Phones: the Gmail / Outlook apps via their URL schemes, falling back to the web version if the app is missing.
+  // Laptops: web Gmail / Outlook in a new tab. "Mail app" = mailto (Android lists every installed mail app).
   var f = document.querySelector('.agu-contact'); if (!f) return;
-  var TO = 'leonkatarzynski@college.harvard.edu';
+  var TO = f.getAttribute('action').replace(/^mailto:/, ''), SUBJ = 'We met at AGU26', app = 'mail';
+  var ua = navigator.userAgent, ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), mobile = ios || /Android/.test(ua);
+  f.querySelectorAll('.agu-send button').forEach(function (b) { b.addEventListener('click', function () { app = b.getAttribute('data-app'); }); });
+  function q(o) { return Object.keys(o).map(function (k) { return k + '=' + encodeURIComponent(o[k]).replace(/%0A/g, '%0D%0A'); }).join('&'); }
+  function tryApp(appUrl, webUrl) {             // open the app; if the page is still in front after 1.5 s, the app is missing: use the web version
+    var t = setTimeout(function () { if (!document.hidden) window.location.href = webUrl; }, 1500);
+    document.addEventListener('visibilitychange', function h() { if (document.hidden) { clearTimeout(t); document.removeEventListener('visibilitychange', h); } });
+    window.location.href = appUrl;
+  }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     var em = f.elements['email'].value.trim(), topic = f.elements['We talked about'].value.trim();
     var body = 'Hi Leon,\n\nWe met at AGU26. You can reach me at: ' + em + '\n\nWe talked about: ' + (topic || '-') + '\n';
-    window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('We met at AGU26') + '&body=' + encodeURIComponent(body).replace(/%0A/g, '%0D%0A');
-    var s = f.querySelector('.agu-status');
-    s.innerHTML = 'Your mail app should open with the message ready &mdash; just tap send.<br>Didn&rsquo;t open? Email me at <a href="mailto:' + TO + '">' + TO.replace('@', '@<wbr>') + '</a>.';
+    var gWeb = 'https://mail.google.com/mail/?view=cm&fs=1&' + q({ to: TO, su: SUBJ, body: body });
+    var oWeb = 'https://outlook.office.com/mail/deeplink/compose?' + q({ to: TO, subject: SUBJ, body: body });
+    var url;
+    if (app === 'gmail') { url = ios ? 'googlegmail://co?' + q({ to: TO, subject: SUBJ, body: body }) : gWeb; }
+    else if (app === 'outlook') { url = mobile ? 'ms-outlook://compose?' + q({ to: TO, subject: SUBJ, body: body }) : oWeb; }
+    else { url = 'mailto:' + TO + '?' + q({ subject: SUBJ, body: body }); }
+    f.setAttribute('data-app-used', app);
+    if (app === 'gmail' && ios) tryApp(url, gWeb);
+    else if (app === 'outlook' && mobile) tryApp(url, oWeb);
+    else if (app !== 'mail') window.open(url, '_blank', 'noopener');
+    else window.location.href = url;
+    f.querySelector('.agu-status').innerHTML = 'Your message is ready in ' + ({ mail: 'your mail app', gmail: 'Gmail', outlook: 'Outlook' })[app] +
+      ' &mdash; just tap send.<br>Nothing opened? Email me at <a href="mailto:' + TO + '">' + TO.replace('@', '@<wbr>') + '</a>.';
   });
 })();
 </script>
