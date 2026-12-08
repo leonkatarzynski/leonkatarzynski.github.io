@@ -87,3 +87,17 @@ details p { font-size: 16px; }
     .figure { width: min(340px, 88vw, calc((100svh - 200px) * 0.663)); }
   }
 }
+
+/* AGU contact form under the homepage figure (temporary, AGU26). 16 px inputs so iPhones don't zoom in on focus. */
+.agu-contact { width: min(340px, 86vw); margin: 22px auto 48px; font-size: 16px; }
+.agu-contact p { margin: 0 0 8px; }
+.agu-contact input[type=email], .agu-contact input[type=text] { font: inherit; font-size: 16px; color: var(--ink); background: transparent;
+  border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; padding: 4px 2px; outline-offset: 3px; }
+.agu-contact input[type=email] { display: block; width: 100%; box-sizing: border-box; margin-bottom: 12px; }
+.agu-line { display: flex; align-items: baseline; gap: 6px; margin-bottom: 14px; white-space: nowrap; }
+.agu-line input { flex: 1; min-width: 0; }
+.agu-contact button { font: inherit; font-size: 16px; color: var(--paper); background: var(--ink); border: 0; border-radius: 4px; padding: 7px 20px; cursor: pointer; }
+.agu-contact button:disabled { opacity: .5; }
+.agu-honey { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.agu-status { margin-top: 10px; font-size: 15px; min-height: 1em; }
+
